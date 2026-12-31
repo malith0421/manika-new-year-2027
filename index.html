@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Manika ❤️</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+ min-height:100vh;
+ overflow-x:hidden;
+ font-family:Georgia,serif;
+ background:radial-gradient(circle at top,#42144e,#10051d 65%,#05020c);
+ color:white;text-align:center
+}
+
+.stars{
+ position:fixed;inset:0;pointer-events:none;
+ background-image:radial-gradient(white 1px,transparent 1px),
+ radial-gradient(#ffb6d9 1px,transparent 1px);
+ background-size:65px 65px,95px 95px;
+ animation:twinkle 3s infinite alternate
+}
+@keyframes twinkle{from{opacity:.3}to{opacity:1}}
+
+.container{
+ position:relative;z-index:2;min-height:100vh;
+ display:flex;align-items:center;justify-content:center;
+ flex-direction:column;padding:25px
+}
+
+.heart{
+ font-size:65px;animation:heartbeat 1.2s infinite;
+ filter:drop-shadow(0 0 15px #ff4c9b)
+}
+@keyframes heartbeat{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+
+h1{
+ font-size:clamp(35px,10vw,65px);margin:15px 0;
+ color:#ffd2e8;text-shadow:0 0 15px #ff4c9b,0 0 35px #ff1680
+}
+
+.subtitle{color:#f6c8df;font-size:17px;margin-bottom:30px}
+
+button{
+ border:1px solid #ff9bc9;
+ background:linear-gradient(135deg,#ff368d,#9c267e);
+ color:white;padding:16px 28px;border-radius:40px;
+ font-size:17px;font-weight:bold;
+ box-shadow:0 0 25px #ff3997;cursor:pointer;
+ animation:glow 2s infinite alternate
+}
+@keyframes glow{to{box-shadow:0 0 35px #ff80bd}}
+
+#surprise{
+ display:none;max-width:480px;width:100%;
+ animation:appear 1.5s ease
+}
+@keyframes appear{
+ from{opacity:0;transform:translateY(35px) scale(.8)}
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+#surprise h2{color:#ffb7dc;font-size:27px;margin:18px 0}
+
+.message{
+ font-size:17px;line-height:1.9;
+ color:#ffe9f3;margin:20px 0
+}
+.message p{margin-bottom:23px}
+
+.year{
+ font-size:55px;font-weight:bold;color:#ffd3e8;
+ text-shadow:0 0 15px #ff3d9c,0 0 35px #ff3d9c;
+ animation:pulse 2s infinite
+}
+@keyframes pulse{50%{transform:scale(1.08)}}
+
+.floating{
+ position:fixed;bottom:-30px;z-index:1;pointer-events:none;
+ animation:floatUp linear forwards
+}
+@keyframes floatUp{
+ to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+
+canvas{position:fixed;inset:0;pointer-events:none;z-index:3}
+
+.small{font-size:13px;color:#e9a9c9;margin-top:25px}
+</style>
+</head>
+
+<body>
+<div class="stars"></div>
+<canvas id="fireworks"></canvas>
+
+<div class="container">
+
+<div id="opening">
+ <div class="heart">❤️</div>
+ <h1>Hey Manika...</h1>
+ <p class="subtitle">I have something special for you ✨</p>
+ <button onclick="openSurprise()">Open Your Surprise 💌</button>
+ <p class="small">Made with love, just for you 🌹</p>
+</div>
+
+<div id="surprise">
+ <div class="heart">💗</div>
+ <h2>Manika💕</h2>
+ <div class="year">2027 ✨</div>
+
+ <div class="message">
+
+ <p>
+ Thawath aluth auruddk ape jivithet enava. ❤️
+ mge mulma prarthanava hamadamath oyata sathutin inna labenna kiyala. 🌷
+ E vgema prashna awath eva visadan me aurudde hodin inn labenn oni. 🫂
+ </p>
+
+ <p>
+ Mona prashna awath api kochchr randu unath
+ eva therum aran visadagena hodin imu. ❤️
+ oyge onima dekata mn innva. 🥺💕
+ </p>
+
+ <p>
+ Ithin me labuva 2027 oyty mty denntm turning point
+ auruddk venn puluvn. ✨
+ api khmhri A/L puluvn uparimen krnn oni. 📚
+ oyata puluvn khmhri uparima results dnn mt eka wishvasay.
+ mn udaw krnv ekata. ❤️
+ </p>
+
+ <p>
+ Me labuva aurruddth 2026 vge lssn makatha
+ godak ekathu vey. 🥹💗
+ </p>
+
+ <p>
+ Oyage hama heenaykm, hithana hama deykm
+ e vidihtm venn oni kyl prarthana krnv!! 🌹✨
+ </p>
+
+ <h2>Eda vgema adath hetath hamadatama... 💞</h2>
+
+ <h2>Mge last love eka venne oyama vithry Manika ❤️</h2>
+
+ </div>
+
+ <div class="year">Happy New Year</div>
+ <h2>mine Manika 💕</h2>
+
+ <div style="font-size:35px;margin-top:20px">
+ ❤️ 🌹 🫂 💍 🌹 ❤️
+ </div>
+
+ <p class="small">Forever making beautiful memories together... ♾️</p>
+</div>
+</div>
+
+<script>
+function openSurprise(){
+ document.getElementById("opening").style.display="none";
+ document.getElementById("surprise").style.display="block";
+ for(let i=0;i<70;i++)setTimeout(createHeart,i*80);
+ startFireworks();
+}
+
+function createHeart(){
+ const h=document.createElement("div");
+ h.className="floating";
+ h.innerHTML=["❤️","💗","💕","🌹","✨"][Math.floor(Math.random()*5)];
+ h.style.left=Math.random()*100+"vw";
+ h.style.fontSize=(15+Math.random()*25)+"px";
+ h.style.animationDuration=(4+Math.random()*5)+"s";
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),9000);
+}
+setInterval(createHeart,900);
+
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+let particles=[];
+function resize(){
+ canvas.width=window.innerWidth;
+ canvas.height=window.innerHeight;
+}
+resize();
+window.addEventListener("resize",resize);
+
+function burst(){
+ const x=Math.random()*canvas.width;
+ const y=Math.random()*canvas.height*.65;
+ const colors=["#ff4c9b","#ffd166","#ffffff","#c77dff"];
+ for(let i=0;i<45;i++){
+  const a=Math.PI*2*i/45;
+  const s=1+Math.random()*4;
+  particles.push({
+   x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,
+   life:70,color:colors[Math.floor(Math.random()*colors.length)]
+  });
+ }
+}
+
+let started=false;
+function startFireworks(){
+ if(started)return;
+ started=true;
+ setInterval(burst,700);
+}
+function animate(){
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ particles.forEach((p,i)=>{
+  p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.life--;
+  ctx.globalAlpha=Math.max(0,p.life/70);
+  ctx.fillStyle=p.color;
+  ctx.beginPath();ctx.arc(p.x,p.y,2.5,0,Math.PI*2);ctx.fill();
+  if(p.life<=0)particles.splice(i,1);
+ });
+ ctx.globalAlpha=1;
+ requestAnimationFrame(animate);
+}
+animate();
+</script>
+</body>
+</html>
